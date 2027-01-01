@@ -94,4 +94,31 @@ showMod();
 function openSkill(k){sk=k;showMod();document.getElementById('skills').scrollIntoView({behavior:'smooth',block:'start'})}
 document.querySelector('.herofoot').insertAdjacentHTML('afterend','<div class="herofoot">'+S4.map((n,k)=>`<button class="btn secondary" onclick="openSkill(${k})">${n}</button>`).join('')+'</div>');
 </script>
+<style>
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.grid>.card:not(.stats){grid-column:1/-1}
+.off{display:none!important}
+button{transition:transform .15s,box-shadow .2s,filter .2s}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 22px #55e6ff55;filter:brightness(1.15)}
+button:active{transform:scale(.94)}
+.nav .active{background:linear-gradient(90deg,#48dff7,#9b83fa);color:#07101d;font-weight:800}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<script>
+const P={home:'🏠 Home',today:'🎯 Today',lessons:'📚 Lessons',plan:'🗓 Plan',rewards:'🏆 Rewards'};
+const parts=[...document.querySelectorAll('.grid>.card')];
+['home','home','home','home','today','rewards','plan','today','home','lessons'].forEach((p,i)=>parts[i].dataset.p=p);
+document.querySelector('.hero').dataset.p='home';
+document.querySelector('.top').insertAdjacentHTML('afterend','<nav class="nav">'+Object.keys(P).map(k=>`<button class="day" data-go="${k}" onclick="location.hash='${k}'">${P[k]}</button>`).join('')+'</nav>');
+function go(){const h=location.hash.slice(1),p=P[h]?h:'home';speechSynthesis.cancel();
+ document.querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('off',e.dataset.p!==p));
+ document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===p));scrollTo(0,0)}
+addEventListener('hashchange',go);
+function visit(p){history.pushState(null,'','#'+p);go()}
+const oldResume=resume,oldOpen=openSkill;
+resume=()=>{visit('lessons');oldResume()};
+openSkill=k=>{visit('lessons');oldOpen(k)};
+document.querySelector('[onclick*="getElementById(\'today\')"]').onclick=()=>visit('today');
+go();
+</script>
 </body></html>
