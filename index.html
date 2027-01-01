@@ -78,7 +78,7 @@ showMod=function(){base();
  $('skills').innerHTML=S4.map((n,k)=>`<button class="day ${k===sk?'active':''}" onclick="sk=${k};showMod()">${n}${state.les[mi+'-'+k]?' ✓':''}</button>`).join('');
  const d=L[mi],quiz=s=>s.split(';').map(p=>{const[t,a]=p.split('=');return `<p>${t}<br><button class="day" onclick="check(this,'R','${a}')">Richtig</button> <button class="day" onclick="check(this,'F','${a}')">Falsch</button> <span></span></p>`}).join('');
  const body=[`<p>${d[0]}</p>${quiz(d[1])}`,
- `<button class="btn" onclick="play(.9)">▶ Play</button> <button class="btn secondary" onclick="play(.7)">Slower</button> <button class="btn secondary" onclick="speechSynthesis.cancel()">■ Stop</button>${quiz(d[3])}<details><summary>Show text</summary>${d[2]}</details>`,
+ `<button class="btn" onclick="play(.9)">▶ Play</button> <button class="btn secondary" onclick="play(.7)">Slower</button> <button class="btn secondary" onclick="speechSynthesis.cancel()">■ Stop</button> <button class="btn secondary" onclick="speechSynthesis.cancel()">■ Stop</button>${quiz(d[3])}<details><summary>Show text</summary>${d[2]}</details>`,
  `<p>${d[4]}</p><textarea rows="5" style="width:100%" placeholder="Write here (about 100 words)"></textarea><details><summary>Show model answer</summary>${d[5]}</details>`,
  `<p>${d[6]}</p><p class="tiny">Speak for 2 minutes. Useful: Ich finde, dass … / Meiner Meinung nach … / Zum Beispiel … / Einerseits …, andererseits … / Was meinst du?</p>`][sk];
  const done=state.les[mi+'-'+sk];
