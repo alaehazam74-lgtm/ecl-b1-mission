@@ -90,4 +90,8 @@ function resume(){for(let i=0;i<10;i++)for(let k=0;k<4;k++)if(!state.les[i+'-'+k
 document.querySelector('.herofoot').insertAdjacentHTML('afterbegin','<button class="btn" onclick="resume()">CONTINUE MY LESSONS</button>');
 showMod();
 </script>
+<script>
+function openSkill(k){sk=k;showMod();document.getElementById('skills').scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelector('.herofoot').insertAdjacentHTML('afterend','<div class="herofoot">'+S4.map((n,k)=>`<button class="btn secondary" onclick="openSkill(${k})">${n}</button>`).join('')+'</div>');
+</script>
 </body></html>
